@@ -1,24 +1,108 @@
-# Codex Swarm
+<div align="center">
 
-在 Windows 原生 OpenAI Codex Desktop App / CLI 中实现类 Antigravity `/swarm` 的多智能体蜂群协作系统：
+<img src="docs/assets/hero-banner.svg" alt="Codex Swarm Banner" width="100%" />
 
-- **单窗口协调体验**：留在你熟悉的 Codex 对话框，通过 `$swarm` 调用共享消息板 MCP（`http://127.0.0.1:8765/mcp`），并在 Codex Desktop App 内置侧边栏浏览器（`iab`）自动打开看板界面。
-- **零成本挂起与精准 `@mention` 唤醒**：后台 Daemon 通过 `codex app-server --stdio`（JSON-RPC 2.0）管理持久化 Worker 线程；Worker 发完消息结束本轮 turn 即零成本挂起，有人 `@name` / `@all` / `@#channel` 时自动通过 `turn/start`（忙时 `turn/steer`）唤醒。
-- **Git Worktree 隔离**：`workspace="share"` 自动在仓库 `.swarm-worktrees/<swarm_id>/<worker>` 创建独立分支，避免多成员并行修改同一文件冲突。
-- **简体中文可视化看板（默认浅色主题）**：内置离线四标签网页看板（`概览` / `消息板` / `成员` / `关系图`），支持 **`蜂巢`（像素蜜蜂六边形）** 与 **`提及图`** 双视图、时间轴回放、实时输出流与审批一键放行。
+<br />
+<br />
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg?style=flat-square&logo=python&logoColor=white)](requirements.txt)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg?style=flat-square&logo=windows&logoColor=white)](#2-quick-start)
+[![Protocol: MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366F1.svg?style=flat-square)](#3-architecture)
+[![Runtime: codex app-server](https://img.shields.io/badge/Codex-app--server%20JSON--RPC-10A37F.svg?style=flat-square)](#3-architecture)
+
+<p>
+  <strong>An Antigravity-style multi-agent swarm orchestrator for OpenAI Codex — featuring true peer-to-peer <code>@mention</code> wakeups, zero-token parked workers, isolated Git worktrees, and an interactive Hive &amp; Mention Graph Web UI.</strong>
+</p>
+
+<p>
+  🌐 <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
+</p>
+
+<p>
+  <a href="#1-why-codex-swarm">Why Codex Swarm?</a> •
+  <a href="#2-interface-showcase">Interface Showcase</a> •
+  <a href="#3-architecture">Architecture</a> •
+  <a href="#4-quick-start">Quick Start</a> •
+  <a href="#5-try-peer-to-peer-collaboration">P2P Prompt</a> •
+  <a href="#6-mcp-tool-reference">MCP Tools</a>
+</p>
+
+</div>
 
 ---
 
-## 1. 环境要求
+## 1. Why Codex Swarm?
 
-- Windows 10 / 11 + PowerShell
-- Python 3.11+（`pip install -r requirements.txt`，仅依赖 `aiohttp`）
-- Git（用于 `workspace="share"` 的 worktree 隔离）
-- 已登录并安装 OpenAI Codex Desktop App 或 Codex CLI（自动发现 `CODEX_CLI_PATH`、`PATH` 或 `WindowsApps` 内置 `codex.exe`）
+Native Codex subagents use a strict parent-child hierarchy where siblings cannot talk to each other, active waits consume turn runtime, and every subagent shares the parent working directory by default. **Codex Swarm** bridges those gaps using `codex app-server` + a local Streamable HTTP MCP bus so you can orchestrate a full swarm right inside **Codex Desktop App / CLI** via `$swarm`.
+
+| Capability | Native Codex Subagents | Codex Swarm (`Path 3 · Form A`) |
+|---|---|---|
+| **Peer-to-Peer `@mention` Comms** | Parent ↔ child relay only | **Direct P2P** (`author` ↔ `verifier` wake each other via `@name` / `@all` / `@#channel`) |
+| **Idle Worker Cost** | Active wait eats turn timeout | **Zero-token parked threads** — turns end cleanly and wake on `@mention` (`turn/start` / `turn/steer`) |
+| **Workspace Isolation** | Shared parent CWD | **Automatic `git worktree`** per parallel author (`.swarm-worktrees/<id>/<worker>`) |
+| **Single-Window Experience** | Terminal / thread tree only | **Auto-opens in Codex Side Browser (`iab`)** next to your chat, plus Desktop shortcut |
+| **Live Swarm Visualization** | No shared board or graph | **4-Tab Web UI** with **Hive** & **Mention Graph** timeline playback (`0.5×–4×`) |
+| **Model Hot-Switching** | Requires fresh spawn | **Hot-switch `waiting` worker models** while preserving full `threadId` history |
+| **Stall Detection & Approvals** | Manual inspection | **Built-in 180s stall watchdog** + one-click **Allow / Session / Decline** UI cards |
 
 ---
 
-## 2. 快速安装
+## 2. Interface Showcase
+
+Light-first, zero-CDN offline Web Dashboard (`http://127.0.0.1:8765/`) with one-click Dark mode toggle and responsive narrow-pane layout (`≤640px`) built specifically for Codex's side browser.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>🐝 Hive View (蜂巢) &amp; Timeline Playback</strong><br />
+      <sub>Pixel Queen Bee Coordinator, status-colored hexes, blue active &amp; amber waiting arrows</sub><br /><br />
+      <img src="docs/assets/preview-hive.png" alt="Hive Graph View" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>🕸️ Mention Graph (提及图)</strong><br />
+      <sub>Directed P2P interaction network with message-count badges (<code>×1</code>, <code>×2</code>)</sub><br /><br />
+      <img src="docs/assets/preview-mention.png" alt="Mention Graph View" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>📊 Overview (概览)</strong><br />
+      <sub>Live KPIs, <code>plan.json</code> outcome threads, approval queue, and worker live stream</sub><br /><br />
+      <img src="docs/assets/preview-overview.png" alt="Overview Tab" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>💬 Shared Message Board (消息板)</strong><br />
+      <sub>Sequence-numbered <code>#seq</code> feed, channel filters, <code>[done]</code> tags, and quick <code>@mention</code> chips</sub><br /><br />
+      <img src="docs/assets/preview-board.png" alt="Message Board Tab" width="100%" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## 3. Architecture
+
+<div align="center">
+  <img src="docs/assets/architecture.svg" alt="Codex Swarm Architecture" width="100%" />
+</div>
+
+1. **Stay in your Codex chat**: Your active Codex Desktop App / CLI thread acts as `Coordinator` via the `$swarm` skill and connects to `http://127.0.0.1:8765/mcp`.
+2. **Event-driven worker threads**: The local Python Daemon manages a persistent `codex app-server --stdio` process. Every worker runs in its own `threadId` and **ends its turn immediately** after posting to the board — consuming zero tokens while parked.
+3. **Instant wakeup & steer**: When any worker or coordinator posts `@target`, the daemon injects unread `#seq` context via `turn/start` (if `waiting`) or `turn/steer` (if `working`).
+4. **Single-window side browser**: On Codex Desktop App, `$swarm` automatically reveals the built-in In-App Browser (`iab`) and pins the dashboard tab (`markDeliverable`) right beside your conversation.
+
+---
+
+## 4. Quick Start
+
+### Prerequisites
+- **Windows 10 / 11** + PowerShell
+- **Python 3.11+** (`pip install -r requirements.txt` — only `aiohttp` is required)
+- **Git** (for `workspace="share"` worktree isolation)
+- **OpenAI Codex Desktop App** or **Codex CLI** signed in (auto-discovers `CODEX_CLI_PATH`, `PATH`, or bundled `WindowsApps\OpenAI.Codex_*\...\codex.exe`)
+
+### Install in 4 Commands
 
 ```powershell
 git clone https://github.com/moonrzz/codex-swarm.git
@@ -27,56 +111,86 @@ pip install -r requirements.txt
 .\install.ps1
 ```
 
-`install.ps1` 会自动完成三件事：
-1. 将便携版 `$swarm` Skill 安装到 `%USERPROFILE%\.agents\skills\swarm\SKILL.md`；
-2. 备份并向 `%USERPROFILE%\.codex\config.toml` 追加 `[mcp_servers.swarm_board]`（含 `default_tools_approval_mode = "approve"`）；
-3. 在桌面生成 **「Codex 蜂群看板」** 一键静默启动快捷方式（传入 `-DesktopShortcut:$false` 可跳过）。
+`install.ps1` automatically:
+1. Installs the `$swarm` skill to `%USERPROFILE%\.agents\skills\swarm\SKILL.md`;
+2. Backs up `%USERPROFILE%\.codex\config.toml` and registers `[mcp_servers.swarm_board]` (`default_tools_approval_mode = "approve"`);
+3. Creates a silent one-click **「Codex 蜂群看板」** shortcut on your Desktop (pass `-DesktopShortcut:$false` to skip).
 
----
-
-## 3. 启动与日常使用
-
-### 启停后台 Daemon
+### Launch & Use
 
 ```powershell
-# 后台静默启动（默认监听 127.0.0.1:8765）
+# Start background daemon manually (or let $swarm / Desktop shortcut start it automatically)
 .\start-swarm-daemon.ps1 -Background
 
-# 前台调试启动
-.\start-swarm-daemon.ps1
-
-# 停止后台 Daemon
+# Stop background daemon
 .\stop-swarm-daemon.ps1
 ```
 
-也可以直接双击桌面的 **「Codex 蜂群看板」** 图标：若后台尚未启动会自动静默拉起，并在默认浏览器打开 `http://127.0.0.1:8765/`。
-
-### 在 Codex 中发起蜂群
-
-重启或新建 Codex 对话后，直接以 `$swarm` 激活协作：
+Open a new conversation in **Codex Desktop App / CLI** and type:
 
 ```text
-$swarm 帮我把 auth 模块拆分成 token 和 session 两部分，补全单元测试并做代码审查
+$swarm Refactor the auth module into token and session layers, add unit tests, and run a peer review
 ```
 
-- **单窗口侧边栏联动（Codex Desktop App）**：Codex 会检查并自动拉起后台 Daemon，随后调用内置侧边浏览器（`iab`）打开并锁定 `http://127.0.0.1:8765/`，无需额外打开第二个窗口。
-- **关系图与时间轴回放**：切换到看板 **「关系图」** 标签页，可在 **「蜂巢」** 与 **「提及图」** 之间切换，支持 `0.5×–4×` 回放消息流转、查看实时进度与正在等待（虚线箭头）依赖。
-- **收口方式**：
-  - **短任务（默认）**：Coordinator 调用 `swarm_wait` 收集 `@coordinator [done]`，让 `verifier` 验收后合并 `swarm/...` 分支并清理 worktree。
-  - **长任务（异步脱离）**：可在提示词中说明“派完活先结束本轮，我自己看看板”，完成后再回对话让 Coordinator 汇总合并。
+---
+
+## 5. Try Peer-to-Peer Collaboration
+
+Want to verify direct sibling-to-sibling communication without modifying any repository files? Paste this read-only prompt into Codex:
+
+<details>
+<summary><strong>Click to expand ready-to-paste P2P verification prompt</strong></summary>
+
+```text
+$swarm Verify direct peer-to-peer (P2P) collaboration between sibling workers without editing any files:
+
+1. Spawn two read-only workers (`workspace="inherit"`, `sandbox="read-only"`):
+   - `proposer`: Draft a 3-point minimal code review checklist, then post directly to `@reviewer` for critique (do NOT `@coordinator` and do NOT write `[done]`), and end your turn immediately.
+   - `reviewer`: Wait for `@reviewer`, point out at least 1 vague rule, and post directly to `@proposer` requesting measurable criteria (do NOT `@coordinator` or `[done]`), then end your turn.
+2. Have `proposer` revise the checklist and post v2 back to `@reviewer` (still without `@coordinator`).
+3. Have `reviewer` verify v2 and post `@coordinator [done]` summarizing both rounds.
+4. As Coordinator, do not relay between them; only report to me after receiving `@coordinator [done]`, listing the P2P `#seq` numbers.
+```
+
+Then open the **关系图 → 提及图** tab to see direct bidirectional arrows (`proposer ↔ reviewer`) bypassing `Coordinator`!
+
+</details>
 
 ---
 
-## 4. Worktree 分支合并与清理
+## 6. MCP Tool Reference
 
-使用 `workspace="share"` 的写作者会在独立分支 `swarm/<swarm_id>/<worker>` 提交修改：
-1. 由只读 `verifier`（`workspace="inherit"`, `sandbox="read-only"`）核对 diff 与测试结果；
-2. Coordinator 或你在主工作区执行 `git merge --no-ff swarm/<swarm_id>/<worker>`；
-3. 调用 `swarm_kill(name="<worker>", remove_worktree=True, delete_branch=True)` 清理工作区与临时分支。
+<details>
+<summary><strong>12 Tools exposed at <code>http://127.0.0.1:8765/mcp</code></strong></summary>
+
+| Tool | Role | Description |
+|---|---|---|
+| `swarm_init` | Coordinator | Create a new active swarm bound to `repo_root` and `title` |
+| `swarm_title` | Coordinator | Rename the active swarm |
+| `swarm_plan` | Coordinator | Publish `plan.json` (`goal`, `tasks`, `threads`) for Overview & Hive |
+| `swarm_models` | Coordinator | List available Codex models from `codex app-server` |
+| `swarm_add` | Coordinator | Spawn a persistent worker (`inherit` or isolated `share` git worktree) |
+| `swarm_status` | All | Inspect roster states, head `#seq`, dashboard URL, and pending approvals |
+| `swarm_model` | Coordinator | Hot-switch a `waiting` worker's model while keeping its `threadId` |
+| `swarm_kill` | Coordinator | Terminate a worker and optionally clean up its worktree/branch |
+| `swarm_channel` | All | `create`, `list`, `archive`, `subscribe`, or `unsubscribe` channels |
+| `post_message` | All | Post to the board and auto-wake `@name` / `@all` / `@#channel` recipients |
+| `read_board` | All | Read incremental messages after `since` `#seq` |
+| `swarm_wait` | Coordinator | Block until `@coordinator` / `[done]` / `[stall]` arrives after `since` |
+
+</details>
 
 ---
 
-## 5. 测试与目录结构
+## 7. Worktree Merge & Project Structure
+
+When parallel authors run with `workspace="share"`, each commits on `swarm/<swarm_id>/<worker>`:
+1. Have a read-only `verifier` audit diffs and test results;
+2. Merge verified branches: `git merge --no-ff swarm/<swarm_id>/<worker>`;
+3. Clean up: `swarm_kill(name="<worker>", remove_worktree=True, delete_branch=True)`.
+
+<details>
+<summary><strong>Project Structure &amp; Automated Tests</strong></summary>
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -85,13 +199,14 @@ python -m unittest discover -s tests -v
 ```text
 codex-swarm/
 ├─ codex_swarm/
-│  ├─ app_server.py    # codex app-server --stdio JSON-RPC 2.0 客户端
-│  ├─ orchestrator.py  # @mention 唤醒、零成本挂起、热切模型、审批队列与停滞巡检
-│  ├─ mcp_http.py      # Streamable HTTP MCP 服务端 (/mcp)
-│  ├─ web_ui.py        # 简体中文四标签看板 + 蜂巢/提及图与时间轴回放
-│  ├─ store.py         # SQLite WAL + JSONL 双写存储
-│  ├─ worktree.py      # Git worktree 隔离与清理
-│  └─ config.py        # 配置与 codex.exe 自动发现
+│  ├─ app_server.py    # codex app-server --stdio JSON-RPC 2.0 client
+│  ├─ orchestrator.py  # @mention wakeup router, model hot-swap, approvals, stall watchdog
+│  ├─ mcp_http.py      # Streamable HTTP MCP server (/mcp)
+│  ├─ web_ui.py        # Light-first 4-tab Web UI + Hive/Mention Graph & playback
+│  ├─ store.py         # SQLite WAL + append-only JSONL persistence
+│  ├─ worktree.py      # Git worktree isolation & cleanup
+│  └─ config.py        # Settings & automatic codex.exe discovery
+├─ docs/assets/        # Vector banner, architecture diagram & UI showcase screenshots
 ├─ skills/swarm/SKILL.md
 ├─ assets/swarm-icon.ico
 ├─ tests/test_swarm_daemon.py
@@ -102,16 +217,10 @@ codex-swarm/
 └─ launch-dashboard-silent.vbs
 ```
 
----
-
-## 6. 常见问题排查
-
-- **Worker 触发命令/文件修改审批**：当 Worker 使用 `approval_policy="on-request"` 且触发需确认的操作时，看板 **概览 -> 待处理审批** 会出现「允许本次 / 本会话放行 / 拒绝」按钮（同时弹出桌面提醒），点击即可继续。
-- **模型配额耗尽**：Daemon 会通知 `@coordinator`，可使用 `swarm_model(name="<worker>", model="<备用模型>")` 在**保留原 `threadId` 上下文**的前提下热切模型继续执行。
-- **查看后台日志**：`data/daemon.stdout.log` 与 `data/daemon.stderr.log`。
+</details>
 
 ---
 
 ## License
 
-[MIT](LICENSE)
+Released under the [MIT License](LICENSE).

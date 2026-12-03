@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="Codex Swarm Architecture Diagram">
+  <defs>
+    <marker id="arch-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#3b66f5"/>
+    </marker>
+    <marker id="arch-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arch-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp Light Card Container (clean in both GitHub Light & Dark themes) -->
+  <rect x="0" y="0" width="1120" height="420" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header Strip -->
+  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">Codex Swarm Architecture (Path 3 · Form A)</text>
+  <text x="1092" y="34" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#64748b">Single-Window Codex App/CLI + Zero-Token Worker Threads</text>
+  <line x1="28" y1="48" x2="1092" y2="48" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- LEFT COLUMN: Codex Desktop App / CLI -->
+  <g transform="translate(28, 70)">
+    <rect x="0" y="0" width="275" height="320" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="275" height="42" rx="14" fill="#eff6ff"/>
+    <rect x="0" y="28" width="275" height="14" fill="#eff6ff"/>
+    <text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">1. Codex Desktop App / CLI</text>
+
+    <rect x="16" y="58" width="243" height="118" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="28" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Coordinator Thread ($swarm)</text>
+    <text x="28" y="100" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#475569">• swarm_init / swarm_plan</text>
+    <text x="28" y="118" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#475569">• swarm_add / swarm_kill</text>
+    <text x="28" y="136" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#475569">• post_message / read_board</text>
+    <text x="28" y="154" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#475569">• swarm_wait (collect [done])</text>
+
+    <rect x="16" y="192" width="243" height="112" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="28" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#15803d">Built-in Side Browser (iab)</text>
+    <text x="28" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">Auto-opens &amp; pins dashboard</text>
+    <text x="28" y="252" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#166534">http://127.0.0.1:8765/</text>
+    <text x="28" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">4 Tabs: 概览 · 消息板 · 成员 · 关系图</text>
+    <text x="28" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">Single-window, zero extra popups</text>
+  </g>
+
+  <!-- MIDDLE COLUMN: Codex Swarm Daemon -->
+  <g transform="translate(382, 70)">
+    <rect x="0" y="0" width="320" height="320" rx="14" fill="#ffffff" stroke="#3b66f5" stroke-width="1.8"/>
+    <rect x="0" y="0" width="320" height="42" rx="14" fill="#eef2ff"/>
+    <rect x="0" y="28" width="320" height="14" fill="#eef2ff"/>
+    <text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#3730a3">2. Codex Swarm Daemon (127.0.0.1:8765)</text>
+
+    <rect x="16" y="56" width="288" height="58" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="28" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Streamable HTTP MCP (/mcp)</text>
+    <text x="28" y="96" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#475569">Shared bus for Coordinator + all Workers</text>
+
+    <rect x="16" y="124" width="288" height="62" rx="9" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="28" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#6d28d9">@mention Event Router &amp; Watchdog</text>
+    <text x="28" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">Parses @name / @all / @#channel / [done]</text>
+    <text x="28" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">Triggers turn/start (idle) or turn/steer (busy)</text>
+
+    <rect x="16" y="196" width="288" height="52" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="28" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">SQLite (WAL) + JSONL + plan.json</text>
+    <text x="28" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">Ordered #seq history, channels, cursor state</text>
+
+    <rect x="16" y="258" width="288" height="46" rx="9" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="28" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#b45309">Web Dashboard + SSE + Approvals</text>
+    <text x="28" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">Live Hive/Mention graph &amp; approval buttons</text>
+  </g>
+
+  <!-- RIGHT COLUMN: codex app-server Workers -->
+  <g transform="translate(782, 70)">
+    <rect x="0" y="0" width="310" height="320" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="310" height="42" rx="14" fill="#f0fdf4"/>
+    <rect x="0" y="28" width="310" height="14" fill="#f0fdf4"/>
+    <text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#15803d">3. codex app-server --stdio</text>
+
+    <!-- Worker A -->
+    <rect x="16" y="58" width="278" height="70" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="28" y="78" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="#1e40af">auth-dev (threadId #1)</text>
+    <text x="28" y="97" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">workspace="share" · .swarm-worktrees/auth-dev</text>
+    <text x="28" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#16a34a">Parks at 0 tokens between @mentions</text>
+
+    <!-- Worker B -->
+    <rect x="16" y="142" width="278" height="70" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="28" y="162" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="#1e40af">test-dev (threadId #2)</text>
+    <text x="28" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">workspace="share" · .swarm-worktrees/test-dev</text>
+    <text x="28" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#16a34a">Parks at 0 tokens between @mentions</text>
+
+    <!-- Verifier -->
+    <rect x="16" y="226" width="278" height="78" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+    <text x="28" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="#166534">verifier (threadId #3)</text>
+    <text x="28" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">workspace="inherit" · sandbox="read-only"</text>
+    <text x="28" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#475569">Audits diffs directly via @auth-dev &lt;-&gt; @verifier</text>
+  </g>
+
+  <!-- ARROWS BETWEEN COLUMNS -->
+  <!-- Coordinator <-> Daemon MCP -->
+  <path d="M 303 156 L 380 156" fill="none" stroke="#3b66f5" stroke-width="2.2" marker-end="url(#arch-blue)" marker-start="url(#arch-blue)"/>
+  <text x="341" y="146" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="#1d4ed8">HTTP MCP</text>
+
+  <!-- Daemon -> Side Browser SSE -->
+  <path d="M 382 346 L 305 346" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arch-green)"/>
+  <text x="343" y="336" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="#15803d">Web + SSE</text>
+
+  <!-- Daemon <-> app-server JSON-RPC -->
+  <path d="M 702 162 L 780 162" fill="none" stroke="#3b66f5" stroke-width="2.2" marker-end="url(#arch-blue)" marker-start="url(#arch-blue)"/>
+  <text x="741" y="143" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#1d4ed8">turn/start</text>
+  <text x="741" y="155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#1d4ed8">JSON-RPC</text>
+
+  <!-- Workers -> Daemon HTTP MCP -->
+  <path d="M 782 232 L 704 232" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arch-purple)"/>
+  <text x="743" y="222" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600" fill="#6d28d9">post_message</text>
+
+  <!-- Direct P2P curve inside Right Column (auth-dev <-> verifier) -->
+  <path d="M 1076 164 C 1106 196, 1106 286, 1076 322" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arch-purple)" marker-start="url(#arch-purple)"/>
+  <rect x="1028" y="232" width="84" height="22" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="1070" y="246.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#6d28d9">P2P @mention</text>
+</svg>

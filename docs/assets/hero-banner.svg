@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Codex Swarm Hero Banner">
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#111b33"/>
+      <stop offset="100%" stop-color="#0f2342"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan" cx="0.78" cy="0.48" r="0.45">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="0.22" cy="0.25" r="0.5">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <marker id="hero-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="hero-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <pattern id="subtle-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#hero-bg)"/>
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#subtle-grid)"/>
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#glow-cyan)"/>
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#glow-indigo)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Left Content -->
+  <g transform="translate(56, 62)">
+    <rect x="0" y="0" width="196" height="28" rx="14" fill="#1e293b" stroke="#334155"/>
+    <circle cx="16" cy="14" r="4" fill="#4ade80"/>
+    <text x="28" y="18.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#cbd5e1">PATH 3 · APP-SERVER SWARM</text>
+
+    <text x="0" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="50" font-weight="800" fill="#f8fafc" letter-spacing="-1">Codex <tspan fill="url(#accent-grad)">Swarm</tspan></text>
+    <text x="0" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.5" fill="#94a3b8">Antigravity-Style Multi-Agent Swarm for OpenAI Codex</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 154)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="136" height="30" rx="8" fill="#172554" stroke="#3b82f6" stroke-opacity="0.45"/>
+      <text x="68" y="19" text-anchor="middle" fill="#93c5fd">codex app-server</text>
+
+      <rect x="148" y="0" width="156" height="30" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.45"/>
+      <text x="226" y="19" text-anchor="middle" fill="#c7d2fe">Streamable HTTP MCP</text>
+
+      <rect x="316" y="0" width="116" height="30" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="374" y="19" text-anchor="middle" fill="#6ee7b7">Git Worktrees</text>
+
+      <rect x="444" y="0" width="134" height="30" rx="8" fill="#27200a" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="511" y="19" text-anchor="middle" fill="#fde68a">Zero-Token Park</text>
+    </g>
+  </g>
+
+  <!-- Right Side Honeycomb Diagram -->
+  <g transform="translate(915, 168)">
+    <!-- Top Hex (Done Green) -->
+    <g transform="translate(0, -82)">
+      <polygon points="46,0 23,40 -23,40 -46,0 -23,-40 23,-40" fill="#132a20" stroke="#4ade80" stroke-width="2.2"/>
+      <text x="0" y="-14" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#86efac">Core Auth 1/1</text>
+      <!-- Gray done pixel bee -->
+      <g transform="translate(-11, 2) scale(2)" shape-rendering="crispEdges">
+        <rect x="3" y="0.5" width="2.5" height="2" fill="#cbd5e1" fill-opacity="0.85"/>
+        <rect x="6" y="0.8" width="2" height="2" fill="#cbd5e1" fill-opacity="0.75"/>
+        <rect x="2" y="3" width="7" height="4" fill="#cbd5e1"/>
+        <rect x="4.5" y="3" width="1.2" height="4" fill="#64748b"/>
+        <rect x="6.8" y="3" width="1.2" height="4" fill="#64748b"/>
+      </g>
+    </g>
+
+    <!-- Bottom-Left Hex (Active Indigo) -->
+    <g transform="translate(-74, 46)">
+      <polygon points="46,0 23,40 -23,40 -46,0 -23,-40 23,-40" fill="#172135" stroke="#60a5fa" stroke-width="2.2"/>
+      <text x="0" y="-14" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#bfdbfe">Test Suite</text>
+      <!-- Golden active bee -->
+      <g transform="translate(-11, 2) scale(2)" shape-rendering="crispEdges">
+        <rect x="3" y="0.5" width="2.5" height="2" fill="#bae6fd" fill-opacity="0.85"/>
+        <rect x="6" y="0.8" width="2" height="2" fill="#bae6fd" fill-opacity="0.75"/>
+        <rect x="2" y="3" width="7" height="4" fill="#f59e0b"/>
+        <rect x="3" y="3" width="2" height="2" fill="#fde047"/>
+        <rect x="4.5" y="3" width="1.2" height="4" fill="#451a03"/>
+        <rect x="6.8" y="3" width="1.2" height="4" fill="#451a03"/>
+      </g>
+    </g>
+
+    <!-- Bottom-Right Hex (Active Slate/Indigo) -->
+    <g transform="translate(74, 46)">
+      <polygon points="46,0 23,40 -23,40 -46,0 -23,-40 23,-40" fill="#172135" stroke="#818cf8" stroke-width="2.2"/>
+      <text x="0" y="-14" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#c7d2fe">Verifier</text>
+      <!-- Golden active bee -->
+      <g transform="translate(-11, 2) scale(2)" shape-rendering="crispEdges">
+        <rect x="3" y="0.5" width="2.5" height="2" fill="#bae6fd" fill-opacity="0.85"/>
+        <rect x="6" y="0.8" width="2" height="2" fill="#bae6fd" fill-opacity="0.75"/>
+        <rect x="2" y="3" width="7" height="4" fill="#f59e0b"/>
+        <rect x="3" y="3" width="2" height="2" fill="#fde047"/>
+        <rect x="4.5" y="3" width="1.2" height="4" fill="#451a03"/>
+        <rect x="6.8" y="3" width="1.2" height="4" fill="#451a03"/>
+      </g>
+    </g>
+
+    <!-- Center Coordinator Hex -->
+    <g transform="translate(0, 0)">
+      <polygon points="46,0 23,40 -23,40 -46,0 -23,-40 23,-40" fill="#131f38" stroke="#38bdf8" stroke-width="2.4"/>
+      <!-- Queen Bee with Crown -->
+      <g transform="translate(-13, -18) scale(2.3)" shape-rendering="crispEdges">
+        <rect x="4" y="-1.2" width="1" height="1.2" fill="#f59e0b"/>
+        <rect x="6" y="-1.6" width="1" height="1.6" fill="#f59e0b"/>
+        <rect x="8" y="-1.2" width="1" height="1.2" fill="#f59e0b"/>
+        <rect x="4" y="0" width="5" height="0.8" fill="#d97706"/>
+        <rect x="3" y="0.5" width="2.5" height="2.2" fill="#bae6fd" fill-opacity="0.85"/>
+        <rect x="6" y="0.8" width="2.2" height="2" fill="#bae6fd" fill-opacity="0.78"/>
+        <rect x="2" y="3" width="7" height="4" fill="#f59e0b"/>
+        <rect x="3" y="3" width="2" height="2" fill="#fde047"/>
+        <rect x="4.5" y="3" width="1.2" height="4" fill="#451a03"/>
+        <rect x="6.8" y="3" width="1.2" height="4" fill="#451a03"/>
+      </g>
+      <text x="0" y="18" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Coordinator</text>
+      <text x="0" y="31" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#94a3b8">1/3 done</text>
+    </g>
+
+    <!-- P2P Blue Arc (Verifier -> Test Suite) -->
+    <path d="M 60 56 Q 0 92 -58 56" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#hero-arrow-blue)"/>
+    <!-- Waiting Amber Dashed Arc (Test Suite -> Coordinator) -->
+    <path d="M -54 34 Q -42 0 -18 4" fill="none" stroke="#fbbf24" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#hero-arrow-amber)"/>
+  </g>
+</svg>
