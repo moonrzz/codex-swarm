@@ -1,0 +1,26 @@
+# Runtime data & local state
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.pid
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Swarm isolated worktrees
+.swarm-worktrees/
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+desktop.ini
