@@ -282,12 +282,14 @@ class AppServerClient:
         sandbox: str = "read-only",
         approval_policy: str = "on-request",
         config: dict[str, Any] | None = None,
+        ephemeral: bool = True,
     ) -> dict[str, Any]:
         params: dict[str, Any] = {
             "cwd": cwd,
             "developerInstructions": developer_instructions,
             "sandbox": sandbox,
             "approvalPolicy": approval_policy,
+            "ephemeral": ephemeral,
         }
         if model:
             params["model"] = model
@@ -305,8 +307,9 @@ class AppServerClient:
         sandbox: str | None = None,
         approval_policy: str | None = None,
         config: dict[str, Any] | None = None,
+        ephemeral: bool = True,
     ) -> dict[str, Any]:
-        params: dict[str, Any] = {"threadId": thread_id}
+        params: dict[str, Any] = {"threadId": thread_id, "ephemeral": ephemeral}
         if cwd:
             params["cwd"] = cwd
         if developer_instructions:
@@ -320,6 +323,18 @@ class AppServerClient:
         if config:
             params["config"] = config
         return await self.request("thread/fork", params)
+
+    async def list_threads(
+        self, *, limit: int = 100, cursor: str | None = None
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {"limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        res = await self.request("thread/list", params)
+        return res if isinstance(res, dict) else {"data": [], "nextCursor": None}
+
+    async def delete_thread(self, thread_id: str) -> Any:
+        return await self.request("thread/delete", {"threadId": thread_id})
 
     async def start_turn(
         self,

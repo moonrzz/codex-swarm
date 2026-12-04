@@ -56,6 +56,7 @@ class SwarmConfig:
     default_wait_timeout_sec: int = 240
     default_approval_policy: str = "on-request"
     desktop_notifications: bool = True
+    ephemeral_workers: bool = True
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

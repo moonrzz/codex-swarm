@@ -187,6 +187,11 @@ $swarm ファイルを編集せず、ワーカー同士の直接 P2P コラボ�
 2. 確認済みブランチを統合します：`git merge --no-ff swarm/<swarm_id>/<worker>`；
 3. 作業ディレクトリと一時ブランチを片付けます：`swarm_kill(name="<worker>", remove_worktree=True, delete_branch=True)`。
 
+- **Codex「最近」リストを汚さない設計**：ワーカースレッドはデフォルトで `ephemeral: true` で起動されるため、Codex Desktop App の履歴欄に `New Swarm Board message(s)...` が溜まりません（デバッグ用に残す場合は `--persist-worker-threads` を指定）。旧バージョンで残った履歴を削除するには次を実行します：
+  ```powershell
+  python -m codex_swarm --cleanup-history
+  ```
+
 <details>
 <summary><strong>ディレクトリ構成とテスト実行</strong></summary>
 

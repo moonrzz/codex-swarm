@@ -321,6 +321,7 @@ class SwarmOrchestrator:
                 sandbox=resolved_sandbox,
                 approval_policy=resolved_approval,
                 config=thread_config,
+                ephemeral=self.config.ephemeral_workers,
             )
         else:
             thread_res = await self.app_server.start_thread(
@@ -330,6 +331,7 @@ class SwarmOrchestrator:
                 sandbox=resolved_sandbox,
                 approval_policy=resolved_approval,
                 config=thread_config,
+                ephemeral=self.config.ephemeral_workers,
             )
 
         thread_obj = thread_res.get("thread") or {}

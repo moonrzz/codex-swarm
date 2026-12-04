@@ -189,6 +189,11 @@ When parallel authors run with `workspace="share"`, each commits on `swarm/<swar
 2. Merge verified branches: `git merge --no-ff swarm/<swarm_id>/<worker>`;
 3. Clean up: `swarm_kill(name="<worker>", remove_worktree=True, delete_branch=True)`.
 
+- **Clean Codex Sidebar History**: Worker threads default to `ephemeral: true` so they never pollute Codex Desktop App's Recent Threads list (`--persist-worker-threads` opts into persistence). To remove legacy entries from earlier versions:
+  ```powershell
+  python -m codex_swarm --cleanup-history
+  ```
+
 <details>
 <summary><strong>Project Structure &amp; Automated Tests</strong></summary>
 

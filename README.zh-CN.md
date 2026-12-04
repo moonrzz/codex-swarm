@@ -189,6 +189,11 @@ $swarm 请帮我验证同级 Worker 之间的点对点（P2P）自主交流，�
 2. 在主工作区合并已验收分支：`git merge --no-ff swarm/<swarm_id>/<worker>`；
 3. 清理临时目录与分支：`swarm_kill(name="<worker>", remove_worktree=True, delete_branch=True)`。
 
+- **保持 Codex「最近」列表整洁**：Worker 线程默认以 `ephemeral: true` 创建，不会在 Codex Desktop App 左侧「最近」列表产生一堆 `New Swarm Board message(s)...` 记录（如需调试落盘可加 `--persist-worker-threads`）。若需清理早期版本留下的历史条目，可执行：
+  ```powershell
+  python -m codex_swarm --cleanup-history
+  ```
+
 <details>
 <summary><strong>项目结构与单元测试</strong></summary>
 

@@ -231,6 +231,33 @@ class TestLiveAppServerHandshake(unittest.TestCase):
         models = asyncio.run(_run())
         self.assertGreater(len(models), 0)
 
+    def test_ephemeral_worker_thread_excluded_from_history(self) -> None:
+        codex_bin = find_codex_binary()
+
+        async def _run() -> tuple[dict, bool]:
+            client = AppServerClient(codex_bin)
+            await client.start()
+            try:
+                res = await client.start_thread(
+                    cwd=str(Path(__file__).resolve().parent.parent),
+                    developer_instructions="Test ephemeral worker thread.",
+                    sandbox="read-only",
+                    approval_policy="never",
+                    ephemeral=True,
+                )
+                thread = res.get("thread") or {}
+                tid = thread.get("id")
+                lst = await client.list_threads(limit=50)
+                in_list = any(x.get("id") == tid for x in (lst.get("data") or []))
+                return thread, in_list
+            finally:
+                await client.stop()
+
+        thread, in_list = asyncio.run(_run())
+        self.assertTrue(thread.get("ephemeral"))
+        self.assertIsNone(thread.get("path"))
+        self.assertFalse(in_list)
+
 
 if __name__ == "__main__":
     unittest.main()
