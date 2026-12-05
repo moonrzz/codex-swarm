@@ -5,19 +5,70 @@ from __future__ import annotations
 import glob
 import os
 import shutil
+import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 
+def _is_runnable_binary(path: Path, *, verify_exec: bool = False) -> bool:
+    """Return True if the binary exists, is readable, and (optionally) executes."""
+    try:
+        if not path.is_file():
+            return False
+        with path.open("rb") as fh:
+            fh.read(4)
+        if verify_exec:
+            kwargs: dict = {"capture_output": True, "timeout": 5}
+            if sys.platform == "win32":
+                kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+            res = subprocess.run([str(path), "--version"], **kwargs)
+            return res.returncode == 0
+        return True
+    except OSError:
+        return False
+
+
+def _active_appx_codex_binary() -> Path | None:
+    """Resolve the active registered OpenAI.Codex MSIX package binary on Windows."""
+    if sys.platform != "win32":
+        return None
+    try:
+        res = subprocess.run(
+            [
+                "powershell",
+                "-NoProfile",
+                "-Command",
+                "(Get-AppxPackage -Name OpenAI.Codex | Select-Object -First 1).InstallLocation",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+        loc = res.stdout.strip()
+        if loc:
+            exe = Path(loc) / "app" / "resources" / "codex.exe"
+            if _is_runnable_binary(exe, verify_exec=True):
+                return exe
+    except Exception:
+        pass
+    return None
+
+
 def find_codex_binary() -> str:
-    """Locate codex.exe from CODEX_CLI_PATH, PATH, or WindowsApps bundle."""
+    """Locate codex.exe from CODEX_CLI_PATH, PATH, active AppxPackage, or WindowsApps bundle."""
     env_path = os.environ.get("CODEX_CLI_PATH", "").strip()
-    if env_path and Path(env_path).is_file():
+    if env_path and _is_runnable_binary(Path(env_path)):
         return str(Path(env_path))
 
     which_path = shutil.which("codex") or shutil.which("codex.exe")
-    if which_path and Path(which_path).is_file():
+    if which_path and _is_runnable_binary(Path(which_path)):
         return str(Path(which_path))
+
+    appx_exe = _active_appx_codex_binary()
+    if appx_exe is not None:
+        return str(appx_exe)
 
     patterns = [
         r"C:\Program Files\WindowsApps\OpenAI.Codex_*\app\resources\codex.exe",
@@ -32,13 +83,14 @@ def find_codex_binary() -> str:
     for pattern in patterns:
         if pattern:
             candidates.extend(glob.glob(pattern))
-    candidates = [c for c in candidates if Path(c).is_file()]
-    if candidates:
-        candidates.sort(reverse=True)
-        return candidates[0]
+    candidates.sort(reverse=True)
+    for c in candidates:
+        p = Path(c)
+        if _is_runnable_binary(p, verify_exec=True):
+            return str(p)
 
     raise FileNotFoundError(
-        "Could not locate codex.exe. Set CODEX_CLI_PATH or ensure Codex Desktop App / CLI is installed."
+        "Could not locate a runnable codex.exe. Set CODEX_CLI_PATH or ensure Codex Desktop App / CLI is installed."
     )
 
 
